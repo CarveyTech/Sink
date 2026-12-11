@@ -15,6 +15,20 @@ overrides:
   '@esbuild-kit/core-utils>esbuild': 0.25.12
   '@cloudflare/vitest-pool-workers>zod': 4.6.7
   '@vitest/eslint-plugin': 1.6.27
+  # Security floors 2026-12-11 (in-range / same-major only; tar 8, glob 14, minimatch 11, css-what 8 are major jumps, held)
+  nuxt@<4.6.4: 4.6.4
+  '@nuxt/nitro-server@<4.6.4': 4.6.4
+  '@nuxt/vite-server@<4.6.4': 4.6.4
+  '@nuxt/schema@<4.6.4': 4.6.4
+  vue-i18n@<11.4.22: 11.4.22
+  '@intlify/core@<11.4.22': 11.4.22
+  '@intlify/core-base@<11.4.22': 11.4.22
+  '@intlify/shared@<11.4.22': 11.4.22
+  '@hono/node-server@<2.1.6': 2.1.6
+  terser@<5.51.3: 5.51.3
+  cross-spawn@<7.1.1: 7.1.1
+  node-forge@<1.4.4: 1.4.4
+  tar@<7.5.24: 7.5.24
 allowBuilds:
   '@parcel/watcher': true
   esbuild: true
