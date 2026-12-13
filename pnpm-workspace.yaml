@@ -13,7 +13,7 @@ overrides:
   brace-expansion@1.1.16: 1.1.21
   katex@0.16.47: 0.18.2
   '@esbuild-kit/core-utils>esbuild': 0.25.12
-  '@cloudflare/vitest-pool-workers>zod': 4.6.7
+  '@cloudflare/vitest-plugin>zod': 4.6.7
   '@vitest/eslint-plugin': 1.6.27
   # Security floors 2026-12-11 (in-range / same-major only; tar 8, glob 14, minimatch 11, css-what 8 are major jumps, held)
   nuxt@<4.6.4: 4.6.4
