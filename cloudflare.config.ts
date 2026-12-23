@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs'
 import process from 'node:process'
 import { parseEnv } from 'node:util'
 
-import { bindings, defineConfig, triggers } from 'cf/config'
+import { bindings, defineConfig } from 'cf/config'
 
 const LOCAL_DEFAULT_D1_ID = 'ef964055-65bf-4b78-b109-ac9c9290ae62'
 const LOCAL_DEFAULT_KV_ID = 'ef93d42dc4b34969bab404d2e80f8dd3'
@@ -171,7 +171,9 @@ export default defineConfig(({ isPreview, mode }) => {
         DB: bindings.d1({ id: resolved.d1Id, name: resolved.d1Name }),
         R2: r2Bucket ? bindings.r2({ name: r2Bucket }) : undefined,
       },
-      triggers: [triggers.scheduled({ schedule: '0 0 * * *' })],
+      // CarveyTech fork: no daily schedule. The account is on Workers Free (5 schedules, all but one used), and with
+      // our settings it would do nothing: R2 is not bound (no backups) and expired-link cleanup is off.
+      triggers: [],
     },
   }
 })
