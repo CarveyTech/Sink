@@ -35,7 +35,7 @@
     "db:migrate:local": "node scripts/db-migrate.mjs --local",
     "db:migrate:remote": "node scripts/db-migrate.mjs --remote",
     "deploy": "pnpm db:migrate:remote && cf deploy --prebuilt",
-    "deploy:worker": "pnpm build && pnpm deploy",
+    "deploy:worker": "pnpm build && pnpm db:migrate:remote && cf deploy --prebuilt --force",
     "postinstall": "pnpm build:map && pnpm gen:types",
     "prepare": "simple-git-hooks"
   },
